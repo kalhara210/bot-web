@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock Link</title>
+<style>
+:root{--tx:#e9f7f5;--mut:#8aa9a8;--ac:#2dd4bf;--ok:#22c55e;--gl:rgba(6,27,35,.7);--ln:rgba(120,230,215,.15)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#03121a;color:var(--tx);font:15px/1.5 "Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:28px 14px 60px;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(110% 70% at 50% -10%,#0b3a44 0%,#03121a 62%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);animation:float 18s ease-in-out infinite}
+.bg i:nth-child(1){width:440px;height:440px;background:#0f766e;left:-150px;top:-80px;opacity:.5}
+.bg i:nth-child(2){width:380px;height:380px;background:#0e7490;right:-150px;top:38%;opacity:.36;animation-delay:-6s}
+.bg i:nth-child(3){width:320px;height:320px;background:#15803d;left:15%;bottom:-170px;opacity:.26;animation-delay:-11s}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,230,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,230,215,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
+@keyframes float{50%{transform:translate(50px,40px) scale(1.1)}}
+main{width:100%;max-width:450px}
+.card{background:var(--gl);border:1px solid var(--ln);border-radius:30px;padding:26px 20px 22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(160,255,240,.1)}
+.card.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97)}}
+.hero{text-align:center}
+.emb{position:relative;width:166px;height:166px;margin:0 auto 10px;display:grid;place-items:center}
+.emb>i{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(45,212,191,.4);animation:spin 28s linear infinite}
+.emb>i+i{inset:11px;border:1px solid rgba(45,212,191,.16);animation-direction:reverse;animation-duration:40s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:relative;width:128px;height:128px}
+.ring:before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.28),transparent 70%);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.6}}
+.ring svg{position:relative;width:128px;height:128px;transform:rotate(-90deg);filter:drop-shadow(0 0 12px rgba(45,212,191,.6))}
+.ring circle{fill:none;stroke-width:6}
+.ring .bgc{stroke:rgba(255,255,255,.09)}
+.ring .fg{stroke:url(#g1);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.9,.3,1)}
+.ring.open svg{filter:drop-shadow(0 0 18px rgba(34,197,94,.8))}
+.ring.open .fg{stroke:var(--ok)}
+.ring .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+h1{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#a7f3e8,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 7s linear infinite}
+@keyframes shim{to{background-position:-220% 0}}
+.sub{color:var(--mut);margin:0 0 14px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pills span{font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(45,212,191,.08);border:1px solid var(--ln);color:#b9f3ea}
+.count{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-bottom:8px}
+.bar{height:7px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#0ea5a0,#2dd4bf,#22c55e);background-size:200% 100%;animation:shim2 2.5s linear infinite;transition:width .7s cubic-bezier(.3,.9,.3,1)}
+@keyframes shim2{to{background-position:-200% 0}}
+.steps{margin-bottom:6px}
+.step{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--ln);border-radius:22px;margin-bottom:11px;background:rgba(255,255,255,.04);transition:border-color .3s,opacity .3s,background .3s}
+.step.now{border-color:rgba(45,212,191,.85);background:rgba(45,212,191,.07);animation:glow 2.4s ease-in-out infinite}
+.step.wait{opacity:.45}
+.step.done{border-color:rgba(34,197,94,.4)}
+.node{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;border:2px solid rgba(255,255,255,.14);background:#06202a;color:var(--mut)}
+.step.now .node{border-color:var(--ac);color:var(--ac)}
+.step.done .node{background:var(--ok);border-color:var(--ok);color:#042f14;box-shadow:0 0 18px rgba(34,197,94,.55);animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(45,212,191,.14),0 0 26px rgba(45,212,191,.35)}}
+@keyframes pop{from{transform:scale(.4)}}
+.sb{flex:1;min-width:0}
+.sb b{display:block;font-size:15.5px}
+.sb small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.step button{flex:none;min-width:84px;padding:11px 14px}
+.okk{flex:none;color:#86efac;font-weight:700;font-size:13px}
+button,.btn{position:relative;overflow:hidden;font:inherit;font-weight:700;border:0;border-radius:14px;padding:11px 18px;cursor:pointer;color:#02282a;text-decoration:none;display:inline-block;text-align:center;background:linear-gradient(135deg,#5eead4,#14b8a6);box-shadow:0 8px 22px -8px #14b8a6;transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover:not(:disabled),.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:active:not(:disabled),.btn:active{transform:scale(.96)}
+button:not(:disabled):after,.btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-70%}100%{left:140%}}
+button:disabled{background:rgba(255,255,255,.06);color:#5f8584;box-shadow:none;cursor:not-allowed}
+button.run{background:rgba(45,212,191,.14);color:var(--ac);border:1px solid var(--ac);box-shadow:none}
+button.ghost{background:rgba(255,255,255,.07);color:var(--tx);box-shadow:none;border:1px solid var(--ln)}
+button.danger{background:rgba(255,255,255,.06);color:#b6c9c8;box-shadow:none;padding:7px 12px}
+.final{display:block;width:100%;margin-top:4px;padding:16px;font-size:16px;border-radius:18px}
+.final.locked{background:rgba(255,255,255,.04);border:1px dashed var(--ln);color:#6f9594;box-shadow:none}
+.final.go{background:linear-gradient(135deg,#4ade80,#16a34a);color:#04280f;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
+.note{margin:14px 4px 0;font-size:12px;color:var(--mut);text-align:center}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#sec{position:fixed;right:10px;bottom:10px;width:34px;height:34px;padding:0;border-radius:50%;background:transparent;box-shadow:none;opacity:.09;display:grid;place-items:center;color:#fff}
+#sec:hover{opacity:.55}
+#sec:after{display:none}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
+#modal,#adbox{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(2,10,14,.75);backdrop-filter:blur(6px)}
+#modal.on,#adbox.on{display:grid}
+#adbox{z-index:25}
+#adbox iframe{width:100%;height:320px;border:0;border-radius:14px;background:#fff;margin-top:10px}
+#modal .card,#adbox .card{width:100%;max-width:360px;animation:rise .45s both}
+h2{margin:0 0 4px;font-size:21px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input{width:100%;font:inherit;color:var(--tx);background:rgba(255,255,255,.06);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.row{display:grid;grid-template-columns:64px 1fr 84px;gap:8px}
+.ed{border:1px solid var(--ln);border-radius:18px;padding:12px;margin:12px 0;background:rgba(255,255,255,.04)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.err{color:#fca5a5;font-size:13px;min-height:18px;margin-top:8px}
+.out{margin-top:14px;padding:12px;border-radius:14px;background:rgba(45,212,191,.1);border:1px dashed var(--ac);word-break:break-all;font-size:12.5px}
+.flex{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs></svg>
+<main id="app"></main>
+<button id="sec" aria-label="Admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></button>
+<canvas id="cf"></canvas>
+<div id="modal"></div>
+<div id="adbox"></div>
+<!-- AD CODE: ad network eken ena code eka yatin thiyena <template> tag deka athule paste karanna.
+     Hiswa thibboth Start eka click karama Task link eka open wenawa. Code eka dunnoth ad eka page eka athulema play wenawa. -->
+<template id="adcode"></template>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $("#app"), modal = $("#modal");
+const mem = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] ?? null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ mem[k] = v; } }
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+const safeUrl = u => /^(https?|tg):\/\//i.test(u || "") ? u : "#";
+const fixUrl = u => { u = (u || "").trim(); return u && !/^(https?|tg):\/\//i.test(u) ? "https://" + u : u; };
+const clone = o => JSON.parse(JSON.stringify(o));
+
+const DEFAULT = {
+  title:"Unlock Video", sub:"පියවර දෙකක් සම්පූර්ණ කරලා video එක බලන්න", icon:"🔓", bot:"",
+  tasks:[
+    {n:"Step 1", d:"Button එක ඔබා තත්පර {s}ක් රැඳී සිටින්න", u:"https://example.com", s:10},
+    {n:"Step 2", d:"Button එක ඔබා තත්පර {s}ක් රැඳී සිටින්න", u:"https://example.com", s:10}
+  ]
+};
+const desc = t => String(t.d && t.d.trim() ? t.d : "Button එක ඔබා තත්පර {s}ක් රැඳී සිටින්න").replace(/\{s\}/g, t.s || 10);
+let cfg; try { cfg = JSON.parse(store.get("cfg") || "") || clone(DEFAULT); } catch(e){ cfg = clone(DEFAULT); }
+const saveCfg = () => store.set("cfg", JSON.stringify(cfg));
+const getAuth = () => { try { return JSON.parse(store.get("auth")) || {u:"admin",p:"1234"}; } catch(e){ return {u:"admin",p:"1234"}; } };
+
+function burst(){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c = $("#cf"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const P = Array.from({length:110}, () => ({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:5+Math.random()*6,c:`hsl(${150+Math.random()*45} 80% ${58+Math.random()*30}%)`,r:Math.random()*6}));
+  let f = 0;
+  (function a(){ x.clearRect(0,0,c.width,c.height);
+    P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2; x.fillStyle = p.c; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); x.restore(); });
+    if (++f < 120) requestAnimationFrame(a); else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+/* ---------- USER VIEW ---------- */
+function userView(c, key){
+  const dk = "done:" + key, total = c.tasks.length;
+  let done = Math.min(+(store.get(dk) || 0), total), run = null, last = Date.now(), first = true, fresh = -1;
+
+  function draw(){
+    const all = done >= total, pct = total ? done/total : 1, C = 2*Math.PI*57;
+    const rows = c.tasks.map((t,i) => {
+      const st = i < done ? "done" : i === done ? "now" : "wait";
+      let b;
+      if (st === "done") b = '<div class="okk">සම්පූර්ණයි</div>';
+      else if (st === "wait") b = '<button disabled>Start</button>';
+      else if (run && run.i === i) b = '<button class="run" id="rb" data-go="'+i+'">Resume · '+Math.ceil(run.left)+'s</button>';
+      else b = '<button data-go="'+i+'">Start</button>';
+      const text = st === "wait" ? "මුලින් " + c.tasks[i-1].n + " සම්පූර්ණ කරන්න" : desc(t);
+      return '<div class="step '+st+'"><div class="node">'+(st==="done"?"✓":(i+1))+'</div><div class="sb"><b>'+esc(t.n)+'</b><small>'+esc(text)+'</small></div>'+b+'</div>';
+    }).join("");
+    const fin = all ? '<a class="btn final go" href="'+esc(safeUrl(c.bot))+'">✅ Bot එක open කරන්න</a>' : '<button class="final locked" disabled>🔒 Bot එක open කරන්න</button>';
+    app.innerHTML = '<div class="card'+(first?' in':'')+'"><div class="hero"><div class="emb"><i></i><i></i><div class="ring'+(all?' open':'')+'"><svg viewBox="0 0 128 128"><circle class="bgc" cx="64" cy="64" r="57"/><circle class="fg" cx="64" cy="64" r="57" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/></svg><div class="ic">'+(all?"🔓":esc(c.icon||"🔒"))+'</div></div></div>'+
+      '<h1>'+esc(c.title)+'</h1><p class="sub">'+esc(c.sub)+'</p><div class="pills"><span>⚡ Fast</span><span>🔒 Secure</span><span>🎬 HD Video</span></div></div>'+
+      '<div class="count"><span>ප්‍රගතිය</span><span>'+done+' / '+total+' Steps</span></div><div class="bar"><i style="width:'+(pct*100)+'%"></i></div><div class="steps">'+rows+'</div>'+fin+
+      '<p class="note">Start එබුවාම අලුත් tab එකක් open වෙනවා. දුන්න වෙලාව ඒ tab එකේ ඉඳලා ආපහු මෙතනට එන්න.</p></div>';
+    first = false; fresh = -1;
+  }
+
+  function playAd(i, adHtml){
+    let left = +c.tasks[i].s || 10;
+    const box = $("#adbox");
+    const close = () => { box.classList.remove("on"); box.innerHTML = ""; };
+    box.innerHTML = '<div class="card"><h2>📺 Ad එක බලන්න</h2><p class="sub">තත්පර <b id="adn">'+left+'</b>කින් ඉවර වෙනවා</p><iframe id="adf" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" title="Ad"></iframe><div class="flex"><button class="ghost" id="adx">Close</button></div></div>';
+    $("#adf").srcdoc = adHtml;
+    box.classList.add("on");
+    const tm = setInterval(() => {
+      left--; const n = $("#adn"); if (n) n.textContent = Math.max(left,0);
+      if (left <= 0){ clearInterval(tm); close(); fresh = i; done = i + 1; store.set(dk, done); draw(); if (done >= total) setTimeout(burst, 300); }
+    }, 1000);
+    $("#adx").onclick = () => { clearInterval(tm); close(); };
+  }
+
+  app.onclick = e => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    const i = +b.dataset.go;
+    const ad = ($("#adcode") ? $("#adcode").innerHTML : "").trim();
+    if (ad){ playAd(i, ad); return; }
+    if (!run || run.i !== i) run = {i, left:+c.tasks[i].s || 10};
+    last = Date.now();
+    window.open(safeUrl(c.tasks[i].u), "_blank", "noopener");
+    draw();
+  };
+  clearInterval(window.__tick);
+  window.__tick = setInterval(() => {
+    const now = Date.now(), dt = (now - last)/1000; last = now;
+    if (!run) return;
+    if (document.hidden){
+      run.left -= dt;
+      if (run.left <= 0){ fresh = run.i; done = run.i + 1; run = null; store.set(dk, done); draw(); if (done >= total) setTimeout(burst, 300); }
+    } else { const rb = $("#rb"); if (rb) rb.textContent = "Resume · " + Math.max(1, Math.ceil(run.left)) + "s"; }
+  }, 400);
+  draw();
+}
+
+/* ---------- ADMIN ---------- */
+let authed = false;
+try { authed = sessionStorage.getItem("authed") === "1"; } catch(e){}
+const setAuthed = v => { authed = v; try { v ? sessionStorage.setItem("authed","1") : sessionStorage.removeItem("authed"); } catch(e){} };
+
+function openLogin(msg){
+  modal.innerHTML = '<div class="card"><h2>🔐 Admin</h2><p class="sub">Username සහ password දාන්න.</p><label>Username</label><input id="u" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password"><div class="err">'+esc(msg||"")+'</div><div class="flex"><button id="in">Login</button><button class="ghost" id="cl">Close</button></div></div>';
+  modal.classList.add("on"); $("#u").focus();
+  const go = () => { const a = getAuth(); if ($("#u").value === a.u && $("#p").value === a.p){ setAuthed(true); modal.classList.remove("on"); adminView(); } else openLogin("Username හෝ password වැරදියි."); };
+  $("#in").onclick = go; $("#p").onkeydown = e => { if (e.key === "Enter") go(); };
+  $("#cl").onclick = () => modal.classList.remove("on");
+}
+$("#sec").onclick = () => authed ? adminView() : openLogin();
+
+function adminView(link, note){
+  clearInterval(window.__tick);
+  const tasks = cfg.tasks.map((t,i) => '<div class="ed"><div class="top"><b>Task '+(i+1)+'</b><button class="danger" data-del="'+i+'">මකන්න</button></div><div class="row"><div><label>නම (උදා: Step '+(i+1)+')</label><input data-k="n" data-i="'+i+'" value="'+esc(t.n)+'"></div><div><label>තත්පර</label><input type="number" min="3" data-k="s" data-i="'+i+'" value="'+esc(t.s)+'"></div></div><label>විස්තරය ({s} කියලා ලිව්වොත් තත්පර ගාණ වැටෙනවා)</label><input data-k="d" data-i="'+i+'" value="'+esc(t.d)+'" placeholder="Button එක ඔබා තත්පර {s}ක් රැඳී සිටින්න"><label>Task link (ad / website)</label><input data-k="u" data-i="'+i+'" value="'+esc(t.u)+'" placeholder="https://..."></div>').join("");
+  app.innerHTML = '<div class="card in"><div class="flex" style="margin:0 0 12px"><button class="ghost" id="back">← Back</button></div><h2>⚙️ Admin panel</h2><p class="sub">Tasks හදලා link එක generate කරන්න.</p>'+
+    '<label>Icon (emoji)</label><input data-g="icon" value="'+esc(cfg.icon)+'"><label>Title</label><input data-g="title" value="'+esc(cfg.title)+'"><label>විස්තරය</label><input data-g="sub" value="'+esc(cfg.sub)+'"><label>Bot link (අන්තිමට open වෙන link එක)</label><input data-g="bot" value="'+esc(cfg.bot)+'" placeholder="https://t.me/yourbot?start=Collection1">'+
+    tasks+'<div class="flex"><button id="add" class="ghost">+ Task එකතු කරන්න</button></div>'+
+    '<div class="flex"><button id="gen">🔗 Link එක generate කරන්න</button></div>'+
+    (link ? '<div class="out" id="lnk">'+esc(link)+'</div><div class="flex"><button id="copy">Copy</button><a class="btn ghost" href="'+esc(link)+'" target="_blank" rel="noopener">Test කරන්න</a></div>'+(location.protocol==="file:"?'<p class="note">⚠️ මේක PC එකේ file එකක්. අනිත් අයට වැඩ කරන්න GitHub Pages/Netlify එකක දාලා එතනින් generate කරන්න.</p>':'') : '')+
+    '<div class="ed" style="margin-top:20px"><b>🔑 Username / Password වෙනස් කරන්න</b><label>අලුත් username</label><input id="nu" value="'+esc(getAuth().u)+'" autocomplete="off"><label>අලුත් password</label><input id="np" type="password" autocomplete="new-password" placeholder="අලුත් password එක"><div class="flex"><button id="sa">Save</button></div><div class="err" style="color:#86efac">'+esc(note||"")+'</div></div>'+
+    '<div class="flex"><button id="back2">← Back</button><button class="ghost" id="out">Logout</button></div></div>';
+  app.oninput = e => { const el = e.target;
+    if (el.dataset.g) cfg[el.dataset.g] = el.value;
+    else if (el.dataset.k) cfg.tasks[+el.dataset.i][el.dataset.k] = el.dataset.k === "s" ? (+el.value || 10) : el.value;
+    saveCfg(); };
+  app.onclick = e => { const t = e.target;
+    if (t.dataset.del){ cfg.tasks.splice(+t.dataset.del,1); saveCfg(); adminView(); }
+    else if (t.id === "add"){ cfg.tasks.push({n:"Step "+(cfg.tasks.length+1),d:"",u:"https://",s:10}); saveCfg(); adminView(); }
+    else if (t.id === "back" || t.id === "back2") route();
+    else if (t.id === "out"){ setAuthed(false); route(); }
+    else if (t.id === "gen"){ const o = clone(cfg); o.bot = fixUrl(o.bot); o.tasks.forEach(x => x.u = fixUrl(x.u)); adminView(location.href.split("#")[0] + "#c=" + enc(o)); }
+    else if (t.id === "copy"){ navigator.clipboard.writeText($("#lnk").textContent).then(() => t.textContent = "Copied ✓"); }
+    else if (t.id === "sa"){ const u = $("#nu").value.trim(), p = $("#np").value;
+      if (!u || p.length < 4){ adminView(link, "Username දාන්න, password අකුරු 4ක්වත් ඕන."); return; }
+      store.set("auth", JSON.stringify({u,p})); adminView(link, "✓ අලුත් username/password save කළා."); } };
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  app.onclick = app.oninput = null; clearInterval(window.__tick);
+  const h = location.hash.slice(1);
+  if (h.startsWith("c=")){
+    try { const c = dec(h.slice(2)); document.title = c.title || "Unlock Link"; userView(c, h.slice(2,40) + h.length); return; }
+    catch(e){ app.innerHTML = '<div class="card in"><h2>Link එක වැරදියි</h2><p class="sub">මේ link එක කැඩිලා. අලුත් link එකක් ඉල්ලන්න.</p></div>'; return; }
+  }
+  userView(cfg, "preview");
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
