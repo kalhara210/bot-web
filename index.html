@@ -9,24 +9,24 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:#03121a;color:var(--tx);font:15px/1.5 "Noto Sans Sinhala","Iskoola Pota",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:28px 14px 60px;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(110% 70% at 50% -10%,#0b3a44 0%,#03121a 62%)}
-.bg i{position:absolute;border-radius:50%;filter:blur(90px);animation:float 18s ease-in-out infinite}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60% 40% at 12% 4%,rgba(15,118,110,.45),transparent 70%),radial-gradient(50% 40% at 92% 55%,rgba(14,116,144,.3),transparent 70%),radial-gradient(55% 35% at 30% 100%,rgba(21,128,61,.22),transparent 70%),radial-gradient(110% 70% at 50% -10%,#0b3a44 0%,#03121a 62%)}
+.bg i{display:none}
 .bg i:nth-child(1){width:440px;height:440px;background:#0f766e;left:-150px;top:-80px;opacity:.5}
 .bg i:nth-child(2){width:380px;height:380px;background:#0e7490;right:-150px;top:38%;opacity:.36;animation-delay:-6s}
 .bg i:nth-child(3){width:320px;height:320px;background:#15803d;left:15%;bottom:-170px;opacity:.26;animation-delay:-11s}
 .bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,230,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,230,215,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
 @keyframes float{50%{transform:translate(50px,40px) scale(1.1)}}
 main{width:100%;max-width:450px}
-.card{background:var(--gl);border:1px solid var(--ln);border-radius:30px;padding:26px 20px 22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(160,255,240,.1)}
+.card{background:rgba(6,27,35,.9);border:1px solid var(--ln);border-radius:30px;padding:26px 20px 22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(160,255,240,.1)}
 .card.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97)}}
 .hero{text-align:center}
 .emb{position:relative;width:166px;height:166px;margin:0 auto 10px;display:grid;place-items:center}
-.emb>i{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(45,212,191,.4);animation:spin 28s linear infinite}
-.emb>i+i{inset:11px;border:1px solid rgba(45,212,191,.16);animation-direction:reverse;animation-duration:40s}
+.emb>i{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(45,212,191,.4);}
+.emb>i+i{inset:11px;border:1px solid rgba(45,212,191,.16);}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ring{position:relative;width:128px;height:128px}
-.ring:before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.28),transparent 70%);animation:breathe 3.2s ease-in-out infinite}
+.ring:before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.28),transparent 70%);}
 @keyframes breathe{50%{transform:scale(1.18);opacity:.6}}
 .ring svg{position:relative;width:128px;height:128px;transform:rotate(-90deg);filter:drop-shadow(0 0 12px rgba(45,212,191,.6))}
 .ring circle{fill:none;stroke-width:6}
@@ -34,20 +34,20 @@ main{width:100%;max-width:450px}
 .ring .fg{stroke:url(#g1);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.9,.3,1)}
 .ring.open svg{filter:drop-shadow(0 0 18px rgba(34,197,94,.8))}
 .ring.open .fg{stroke:var(--ok)}
-.ring .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;animation:bob 3.4s ease-in-out infinite}
+.ring .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;}
 @keyframes bob{50%{transform:translateY(-5px)}}
-h1{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#a7f3e8,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 7s linear infinite}
+h1{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#a7f3e8,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;}
 @keyframes shim{to{background-position:-220% 0}}
 .sub{color:var(--mut);margin:0 0 14px}
 .pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .pills span{font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(45,212,191,.08);border:1px solid var(--ln);color:#b9f3ea}
 .count{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-bottom:8px}
 .bar{height:7px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-bottom:20px}
-.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#0ea5a0,#2dd4bf,#22c55e);background-size:200% 100%;animation:shim2 2.5s linear infinite;transition:width .7s cubic-bezier(.3,.9,.3,1)}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#0ea5a0,#2dd4bf,#22c55e);background-size:200% 100%;transition:width .7s cubic-bezier(.3,.9,.3,1)}
 @keyframes shim2{to{background-position:-200% 0}}
 .steps{margin-bottom:6px}
 .step{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--ln);border-radius:22px;margin-bottom:11px;background:rgba(255,255,255,.04);transition:border-color .3s,opacity .3s,background .3s}
-.step.now{border-color:rgba(45,212,191,.85);background:rgba(45,212,191,.07);animation:glow 2.4s ease-in-out infinite}
+.step.now{border-color:rgba(45,212,191,.85);background:rgba(45,212,191,.07);box-shadow:0 0 0 3px rgba(45,212,191,.12),0 0 18px rgba(45,212,191,.25)}
 .step.wait{opacity:.45}
 .step.done{border-color:rgba(34,197,94,.4)}
 .node{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;border:2px solid rgba(255,255,255,.14);background:#06202a;color:var(--mut)}
@@ -63,23 +63,23 @@ h1{margin:0 0 6px;font-size:28px;font-weight:800;letter-spacing:-.01em;backgroun
 button,.btn{position:relative;overflow:hidden;font:inherit;font-weight:700;border:0;border-radius:14px;padding:11px 18px;cursor:pointer;color:#02282a;text-decoration:none;display:inline-block;text-align:center;background:linear-gradient(135deg,#5eead4,#14b8a6);box-shadow:0 8px 22px -8px #14b8a6;transition:transform .2s,box-shadow .2s,filter .2s}
 button:hover:not(:disabled),.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 button:active:not(:disabled),.btn:active{transform:scale(.96)}
-button:not(:disabled):after,.btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+
 @keyframes sweep{0%,60%{left:-70%}100%{left:140%}}
 button:disabled{background:rgba(255,255,255,.06);color:#5f8584;box-shadow:none;cursor:not-allowed}
-button.run{background:rgba(45,212,191,.14);color:var(--ac);border:1px solid var(--ac);box-shadow:none}
+button.run{background:linear-gradient(90deg,rgba(45,212,191,.42) var(--p,0%),rgba(45,212,191,.12) var(--p,0%));color:var(--ac);border:1px solid var(--ac);box-shadow:none;min-width:96px}
 button.ghost{background:rgba(255,255,255,.07);color:var(--tx);box-shadow:none;border:1px solid var(--ln)}
 button.danger{background:rgba(255,255,255,.06);color:#b6c9c8;box-shadow:none;padding:7px 12px}
 .final{display:block;width:100%;margin-top:4px;padding:16px;font-size:16px;border-radius:18px}
 .final.locked{background:rgba(255,255,255,.04);border:1px dashed var(--ln);color:#6f9594;box-shadow:none}
-.final.go{background:linear-gradient(135deg,#4ade80,#16a34a);color:#04280f;animation:beat 1.8s ease-in-out infinite}
+.final.go{background:linear-gradient(135deg,#4ade80,#16a34a);color:#04280f;box-shadow:0 8px 24px -8px rgba(34,197,94,.7)}
 @keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 14px rgba(34,197,94,0)}}
 .note{margin:14px 4px 0;font-size:12px;color:var(--mut);text-align:center}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 #sec{position:fixed;right:10px;bottom:10px;width:34px;height:34px;padding:0;border-radius:50%;background:transparent;box-shadow:none;opacity:.09;display:grid;place-items:center;color:#fff}
 #sec:hover{opacity:.55}
 #sec:after{display:none}
-#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
-#modal,#adbox{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(2,10,14,.75);backdrop-filter:blur(6px)}
+
+#modal,#adbox{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(2,10,14,.75)}
 #modal.on,#adbox.on{display:grid}
 #adbox{z-index:25}
 #adbox iframe{width:100%;height:320px;border:0;border-radius:14px;background:#fff;margin-top:10px}
@@ -101,7 +101,6 @@ input{width:100%;font:inherit;color:var(--tx);background:rgba(255,255,255,.06);b
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs></svg>
 <main id="app"></main>
 <button id="sec" aria-label="Admin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></button>
-<canvas id="cf"></canvas>
 <div id="modal"></div>
 <div id="adbox"></div>
 <!-- AD CODE: ad network eken ena code eka yatin thiyena <template> tag deka athule paste karanna.
@@ -135,17 +134,6 @@ let cfg; try { cfg = JSON.parse(store.get("cfg") || "") || clone(DEFAULT); } cat
 const saveCfg = () => store.set("cfg", JSON.stringify(cfg));
 const getAuth = () => { try { return JSON.parse(store.get("auth")) || {u:"admin",p:"1234"}; } catch(e){ return {u:"admin",p:"1234"}; } };
 
-function burst(){
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const c = $("#cf"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
-  const P = Array.from({length:110}, () => ({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:5+Math.random()*6,c:`hsl(${150+Math.random()*45} 80% ${58+Math.random()*30}%)`,r:Math.random()*6}));
-  let f = 0;
-  (function a(){ x.clearRect(0,0,c.width,c.height);
-    P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2; x.fillStyle = p.c; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); x.restore(); });
-    if (++f < 120) requestAnimationFrame(a); else x.clearRect(0,0,c.width,c.height);
-  })();
-}
-
 /* ---------- USER VIEW ---------- */
 function userView(c, key){
   const dk = "done:" + key, total = c.tasks.length;
@@ -158,7 +146,7 @@ function userView(c, key){
       let b;
       if (st === "done") b = '<div class="okk">සම්පූර්ණයි</div>';
       else if (st === "wait") b = '<button disabled>Start</button>';
-      else if (run && run.i === i) b = '<button class="run" id="rb" data-go="'+i+'">Resume · '+Math.ceil(run.left)+'s</button>';
+      else if (run && run.i === i) b = '<button class="run" id="rb" data-go="'+i+'" style="--p:'+Math.round((1-run.left/run.total)*100)+'%">⏳ '+Math.max(1,Math.ceil(run.left))+'s</button>';
       else b = '<button data-go="'+i+'">Start</button>';
       const text = st === "wait" ? "මුලින් " + c.tasks[i-1].n + " සම්පූර්ණ කරන්න" : desc(t);
       return '<div class="step '+st+'"><div class="node">'+(st==="done"?"✓":(i+1))+'</div><div class="sb"><b>'+esc(t.n)+'</b><small>'+esc(text)+'</small></div>'+b+'</div>';
@@ -167,7 +155,7 @@ function userView(c, key){
     app.innerHTML = '<div class="card'+(first?' in':'')+'"><div class="hero"><div class="emb"><i></i><i></i><div class="ring'+(all?' open':'')+'"><svg viewBox="0 0 128 128"><circle class="bgc" cx="64" cy="64" r="57"/><circle class="fg" cx="64" cy="64" r="57" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/></svg><div class="ic">'+(all?"🔓":esc(c.icon||"🔒"))+'</div></div></div>'+
       '<h1>'+esc(c.title)+'</h1><p class="sub">'+esc(c.sub)+'</p><div class="pills"><span>⚡ Fast</span><span>🔒 Secure</span><span>🎬 HD Video</span></div></div>'+
       '<div class="count"><span>ප්‍රගතිය</span><span>'+done+' / '+total+' Steps</span></div><div class="bar"><i style="width:'+(pct*100)+'%"></i></div><div class="steps">'+rows+'</div>'+fin+
-      '<p class="note">Start එබුවාම අලුත් tab එකක් open වෙනවා. දුන්න වෙලාව ඒ tab එකේ ඉඳලා ආපහු මෙතනට එන්න.</p></div>';
+      '<p class="note">Start එබුවාම අලුත් tab එකක් open වෙනවා. වෙලාව ගණන් වෙනවා, ඉවර වුණාම ඊළඟ step එක unlock වෙනවා.</p></div>';
     first = false; fresh = -1;
   }
 
@@ -180,7 +168,7 @@ function userView(c, key){
     box.classList.add("on");
     const tm = setInterval(() => {
       left--; const n = $("#adn"); if (n) n.textContent = Math.max(left,0);
-      if (left <= 0){ clearInterval(tm); close(); fresh = i; done = i + 1; store.set(dk, done); draw(); if (done >= total) setTimeout(burst, 300); }
+      if (left <= 0){ clearInterval(tm); close(); fresh = i; done = i + 1; store.set(dk, done); draw(); }
     }, 1000);
     $("#adx").onclick = () => { clearInterval(tm); close(); };
   }
@@ -190,7 +178,7 @@ function userView(c, key){
     const i = +b.dataset.go;
     const ad = ($("#adcode") ? $("#adcode").innerHTML : "").trim();
     if (ad){ playAd(i, ad); return; }
-    if (!run || run.i !== i) run = {i, left:+c.tasks[i].s || 10};
+    if (!run || run.i !== i) { const sec = +c.tasks[i].s || 10; run = {i, left:sec, total:sec}; }
     last = Date.now();
     window.open(safeUrl(c.tasks[i].u), "_blank", "noopener");
     draw();
@@ -199,11 +187,11 @@ function userView(c, key){
   window.__tick = setInterval(() => {
     const now = Date.now(), dt = (now - last)/1000; last = now;
     if (!run) return;
-    if (document.hidden){
-      run.left -= dt;
-      if (run.left <= 0){ fresh = run.i; done = run.i + 1; run = null; store.set(dk, done); draw(); if (done >= total) setTimeout(burst, 300); }
-    } else { const rb = $("#rb"); if (rb) rb.textContent = "Resume · " + Math.max(1, Math.ceil(run.left)) + "s"; }
-  }, 400);
+    run.left -= dt;
+    if (run.left <= 0){ fresh = run.i; done = run.i + 1; run = null; store.set(dk, done); draw(); return; }
+    const rb = $("#rb"), sec = Math.ceil(run.left);
+    if (rb && sec !== run.shown){ run.shown = sec; rb.textContent = "⏳ " + sec + "s"; rb.style.setProperty("--p", Math.round((1 - run.left/run.total)*100) + "%"); }
+  }, 500);
   draw();
 }
 
